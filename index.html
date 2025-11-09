@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binaural Beats Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <canvas id="visualizer" aria-hidden="true"></canvas>
+      <section class="panel" aria-labelledby="app-title">
+        <header class="panel__header">
+          <span class="panel__badge">Binaural Beats</span>
+          <h1 id="app-title">Focus, relax, transcend.</h1>
+          <p>
+            Craft immersive soundscapes that sync your brainwaves. Dial in precise
+            frequencies, spark creativity, or drift into deep sleep with a single tap.
+          </p>
+        </header>
+
+        <section class="panel__controls" aria-label="Playback controls">
+          <div class="slider">
+            <div class="slider__label">
+              <label for="frequency">Carrier frequency</label>
+              <output id="frequencyValue" for="frequency">432 Hz</output>
+            </div>
+            <input
+              id="frequency"
+              type="range"
+              min="110"
+              max="880"
+              step="1"
+              value="432"
+            />
+          </div>
+
+          <div class="slider">
+            <div class="slider__label">
+              <label for="delta">Binaural offset</label>
+              <output id="deltaValue" for="delta">8 Hz</output>
+            </div>
+            <input
+              id="delta"
+              type="range"
+              min="1"
+              max="40"
+              step="0.1"
+              value="8"
+            />
+            <div class="brainwave-scale" aria-hidden="true">
+              <span>Delta<br /><strong>1&ndash;4 Hz</strong><br />Deep sleep</span>
+              <span>Theta<br /><strong>4&ndash;8 Hz</strong><br />Meditation</span>
+              <span>Alpha<br /><strong>8&ndash;14 Hz</strong><br />Relaxed focus</span>
+              <span>Beta<br /><strong>14&ndash;30 Hz</strong><br />Sharp focus</span>
+              <span>Gamma<br /><strong>30&ndash;40 Hz</strong><br />Insight</span>
+            </div>
+          </div>
+
+          <div class="slider">
+            <div class="slider__label">
+              <label for="volume">Output volume</label>
+              <output id="volumeValue" for="volume">50%</output>
+            </div>
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.5"
+            />
+          </div>
+        </section>
+
+        <section class="panel__presets" aria-label="Brainwave presets">
+          <button type="button" data-frequency="396" data-delta="3">
+            Deep Sleep
+          </button>
+          <button type="button" data-frequency="432" data-delta="7">
+            Meditation
+          </button>
+          <button type="button" data-frequency="528" data-delta="13">
+            Flow State
+          </button>
+          <button type="button" data-frequency="639" data-delta="18">
+            Hyperfocus
+          </button>
+        </section>
+
+        <section class="panel__actions">
+          <button id="playPause" class="btn btn--primary" type="button">
+            Play
+          </button>
+          <button id="randomize" class="btn btn--ghost" type="button">
+            Shuffle vibe
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
