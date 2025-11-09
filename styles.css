@@ -28,6 +28,7 @@ body {
   background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05), transparent 40%),
     radial-gradient(circle at 80% 0%, rgba(124, 92, 255, 0.2), transparent 45%),
     linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-display);
   display: flex;
@@ -35,7 +36,8 @@ body {
   justify-content: center;
   padding: clamp(1.25rem, 3vw, 4rem);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body::after {
